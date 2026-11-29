@@ -295,6 +295,7 @@ function frame(T) {
   const z = sc.cam === 'zout' ? lerp(1.08, 1, k) : sc.cam === 'none' ? 1 : lerp(1, 1.08, k);
   const sh = (sc.fx || []).includes('shake') && t < .8 ? Math.sin(t * 60) * 14 : 0;
   g.translate(540 + sh, 1100); g.scale(z, z); g.translate(-540, -1100);
+  window.SIGN = sc.sign || TL.sign; window.SIGNCOL = sc.signColor || TL.signColor;
   (BG[sc.bg] || BG.black)(t);
   if (sc.bg === 'restaurant' && sc.table) BG.table();
   if (sc.bg === 'boardroom' && sc.table) BG.btable();

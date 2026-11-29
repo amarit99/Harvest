@@ -1,0 +1,101 @@
+{
+  "title": "ไรเดอร์พันล้าน ภาค 2 ตอนที่ 1 — ห้ามขึ้นลิฟต์",
+  "next": "ตอนต่อไป — ห้องเซ็นสัญญา",
+  "scenes": [
+    {"bg": "lobby", "sign": "เดอะ ไพรม์", "signColor": "#2b2b2b", "mood": "tense", "cam": "zin",
+     "actors": [{"id": "chai", "x": 300, "expr": "c", "pose": "kneel", "item": "bag"}, {"id": "tee", "x": 760, "expr": "m", "pose": "phone"}],
+     "pops": [{"text": "LIVE · 20,000 คนดู", "at": 0.5, "y": 360, "size": 90, "color": "#ff5a5a"}],
+     "lines": [{"who": "tee", "text": "ไรเดอร์ห้ามขึ้นลิฟต์ลูกบ้าน… คลานมาส่งตรงนี้สิลุง ให้คนดูขำหน่อย"},
+               {"who": "vo", "text": "คนที่ถูกสั่งให้คลาน… คือลุงชัย คนที่ผมนับถือเหมือนพ่อ"}]},
+
+    {"card": "สองวันต่อมา", "mood": "none", "lines": [{"who": "vo", "text": "สองวันต่อมา"}], "sfx": [{"name": "hit", "at": 0}]},
+
+    {"bg": "boardroom", "table": true, "mood": "triumph", "fx": ["flash"],
+     "actors": [{"id": "tee", "x": 280, "expr": "c", "pose": "kneel"}, {"id": "chai", "x": 600, "expr": "s"}, {"id": "tae_ceo", "x": 880, "expr": "n"}],
+     "pops": [{"text": "ยอดคนดู 2 ล้าน", "at": 0.6, "y": 360, "size": 110}],
+     "lines": [{"who": "vo", "text": "ผู้ชายคนเดียวกัน… ไลฟ์คุกเข่าขอโทษลุงชัย ต่อหน้าคนสองล้านคน"}]},
+
+    {"card": "วันจันทร์", "mood": "none", "lines": [{"who": "vo", "text": "ย้อนไปวันจันทร์"}], "sfx": [{"name": "hit", "at": 0}]},
+
+    {"bg": "street", "mood": "light", "tag": "เต้",
+     "actors": [{"id": "bike", "x": 500, "s": 1.25}, {"id": "tae", "x": 540, "expr": "h", "pose": "wave"}],
+     "pops": [{"text": "ประธานแอปส่งไว", "at": 1.2, "y": 380, "size": 100}],
+     "lines": [{"who": "vo", "text": "ผมชื่อเต้… เจ้าของแอปส่งอาหารส่งไว"},
+               {"who": "vo", "text": "แต่ทุกวันจันทร์ ผมยังใส่ชุดไรเดอร์ ออกวิ่งงานกับลุงชัยเหมือนเดิม"}]},
+
+    {"bg": "hub", "mood": "light", "tag": "ลุงชัย",
+     "actors": [{"id": "chai", "x": 330, "expr": "h", "pose": "wave"}, {"id": "tae", "x": 740, "expr": "h"}],
+     "pops": [{"text": "ค่ารอบ ฿30", "at": 1.0, "y": 380}],
+     "lines": [{"who": "chai", "text": "ไอ้หนุ่ม! ค่ารอบขึ้นแล้ว ลุงส่งหลานเรียนพิเศษได้แล้วนะ"},
+               {"who": "tae", "text": "ดีใจด้วยครับลุง"},
+               {"who": "chai", "text": "วันนี้ลุงจะวิ่งให้ได้สี่สิบรอบ!"}]},
+
+    {"bg": "street", "mood": "tense", "phone": {"title": "ออร์เดอร์ใหม่!", "body": ["เดอะ ไพรม์ ชั้น 30", "เก็บเงินปลายทาง", "฿4,800"]},
+     "actors": [], "sfx": [{"name": "ding", "at": 0.2}],
+     "lines": [{"who": "vo", "text": "บ่ายสามโมง… ออร์เดอร์สี่พันแปด เด้งเข้ามาที่ลุงชัย"},
+               {"who": "vo", "text": "คอนโดที่แพงที่สุดในเมือง"}]},
+
+    {"bg": "lobby", "sign": "เดอะ ไพรม์", "signColor": "#2b2b2b", "mood": "tense", "tag": "เสี่ยตี๋",
+     "actors": [{"id": "chai", "x": 300, "expr": "h", "item": "bag"}, {"id": "tee", "x": 760, "expr": "m", "pose": "phone"}],
+     "lines": [{"who": "chai", "text": "อาหารมาส่งครับ ชั้นสามสิบ"},
+               {"who": "tee", "text": "ไรเดอร์ห้ามขึ้นลิฟต์ลูกบ้าน… ใช้บันไดหนีไฟไป"},
+               {"who": "chai", "text": "สามสิบชั้นเลยเหรอครับ… ลุงอายุหกสิบสองแล้วนะ", "expr": {"chai": "s"}}]},
+
+    {"bg": "lobby", "sign": "เดอะ ไพรม์", "signColor": "#2b2b2b", "mood": "tense", "cam": "zin",
+     "actors": [{"id": "chai", "x": 300, "expr": "s", "item": "bag"}, {"id": "tee", "x": 760, "expr": "h", "pose": "phone"}],
+     "pops": [{"text": "LIVE · 20,000 คนดู", "at": 0.5, "y": 360, "size": 90, "color": "#ff5a5a"}],
+     "lines": [{"who": "tee", "text": "งั้นคลานมาส่งตรงนี้ก็ได้… ผมไลฟ์อยู่ ให้คนดูขำหน่อย"},
+               {"who": "tee", "text": "คลานถึงลิฟต์ ให้ทิปห้าร้อย!"}]},
+
+    {"bg": "lobby", "sign": "เดอะ ไพรม์", "signColor": "#2b2b2b", "mood": "sad",
+     "actors": [{"id": "chai", "x": 360, "s": 1.4, "expr": "c", "pose": "kneel", "item": "bag"}],
+     "lines": [{"who": "vo", "text": "ลุงชัยคุกเข่าลง… เพราะห้าร้อยบาท คือค่าเทอมหลานหนึ่งเดือน"},
+               {"who": "vo", "text": "และผมมาถึงพอดี… ตอนที่ลุงกำลังจะคลาน"}]},
+
+    {"bg": "lobby", "sign": "เดอะ ไพรม์", "signColor": "#2b2b2b", "mood": "tense", "fx": ["shake"],
+     "actors": [{"id": "chai", "x": 200, "expr": "c", "pose": "kneel"}, {"id": "tae", "x": 520, "expr": "a", "enter": "left"}, {"id": "tee", "x": 860, "expr": "m", "pose": "phone"}],
+     "lines": [{"who": "tae", "text": "ลุกครับลุงชัย… ไม่ต้องคลาน"},
+               {"who": "tee", "text": "อ้าว… ไรเดอร์อีกคน จะมาเป็นฮีโร่เหรอ"}]},
+
+    {"bg": "lobby", "sign": "เดอะ ไพรม์", "signColor": "#2b2b2b", "mood": "tense",
+     "actors": [{"id": "chai", "x": 200, "expr": "s"}, {"id": "tae", "x": 520, "expr": "n", "item": "bag"}, {"id": "tee", "x": 860, "expr": "a"}],
+     "lines": [{"who": "tae", "text": "อาหารสี่พันแปด เก็บเงินปลายทางครับ… กรุณาชำระด้วย"},
+               {"who": "tee", "text": "ไม่จ่าย! อาหารเย็นหมดแล้ว… ฉันจะรีวิวหนึ่งดาว ให้แอปแบนพวกแกสองคน"}]},
+
+    {"bg": "lobby", "sign": "เดอะ ไพรม์", "signColor": "#2b2b2b", "mood": "tense",
+     "actors": [{"id": "chai", "x": 200, "expr": "s"}, {"id": "tae", "x": 520, "expr": "n"}, {"id": "tee", "x": 860, "expr": "m", "pose": "throw"}],
+     "fx": ["coins"], "coinsLine": 0, "sfx": [{"name": "coin", "line": 0, "off": 0.6}],
+     "lines": [{"who": "tee", "text": "นี่… ค่าน้ำมัน ก้มเก็บเอาเองนะ"},
+               {"who": "vo", "text": "ประโยคเดิม… ที่ผมเคยได้ยินเมื่อหนึ่งปีก่อน"}]},
+
+    {"bg": "lobby", "sign": "เดอะ ไพรม์", "signColor": "#2b2b2b", "mood": "triumph", "cam": "zin",
+     "actors": [{"id": "tae", "x": 540, "s": 1.6, "expr": "n"}],
+     "lines": [{"who": "tae", "text": "เหรียญพวกนี้… เก็บไว้ซื้อมารยาทเถอะครับ"},
+               {"who": "tae", "text": "ไรเดอร์ทุกคนมีศักดิ์ศรี… ไม่มีใครต้องคลานเพื่อเงินห้าร้อย"}]},
+
+    {"bg": "lobby", "sign": "เดอะ ไพรม์", "signColor": "#2b2b2b", "mood": "tense", "fx": ["shake"],
+     "actors": [{"id": "chai", "x": 200, "expr": "x", "pose": "kneel"}, {"id": "tae", "x": 520, "expr": "x"}, {"id": "tee", "x": 860, "expr": "a", "pose": "point"}],
+     "lines": [{"who": "tee", "text": "แกรู้ไหมว่าฉันเป็นใคร! พ่อฉันเป็นเจ้าของเครือร้านตี๋ฟู้ด!"},
+               {"who": "tee", "text": "รปภ.! ลากไรเดอร์สองคนนี้ออกไป!"}]},
+
+    {"bg": "rain", "mood": "sad", "sfx": [{"name": "rain", "at": 0}],
+     "actors": [{"id": "chai", "x": 300, "expr": "c"}, {"id": "tae", "x": 760, "expr": "s"}],
+     "lines": [{"who": "chai", "text": "ช่างมันเถอะไอ้หนุ่ม… ลุงชินแล้ว"},
+               {"who": "tae", "text": "แต่ผมไม่ชินครับลุง… และผมจะไม่ให้ไรเดอร์คนไหนต้องชิน"}]},
+
+    {"bg": "rain", "mood": "tense", "sfx": [{"name": "ring", "at": 0}], "tag": "นิดา · เลขาฯ",
+     "actors": [{"id": "tae", "x": 540, "s": 1.45, "expr": "n", "pose": "phone"}],
+     "lines": [{"who": "tae", "text": "คุณนิดา… ช่วยดูหน่อยครับ เครือร้านตี๋ฟู้ด"},
+               {"who": "nida", "text": "ตี๋ฟู้ดกำลังจะเซ็นสัญญาเป็นพาร์ทเนอร์กับเรา พรุ่งนี้สิบโมงค่ะท่านประธาน"},
+               {"who": "nida", "text": "และคนที่มาเซ็น… คือลูกชายคนเดียวของเจ้าของ", "expr": {"tae": "x"}}]},
+
+    {"bg": "boardroom", "mood": "triumph", "fx": ["flash", "sparkle"], "cam": "zin", "actors": [],
+     "pops": [{"text": "สัญญา ฿300 ล้าน", "at": 0.4, "y": 620, "size": 120}, {"text": "รอลายเซ็นเต้", "at": 2.6, "y": 820, "size": 110, "color": "#ff5a5a"}],
+     "lines": [{"who": "vo", "text": "สัญญาสามร้อยล้าน… ที่รอลายเซ็นผมอยู่"},
+               {"who": "vo", "text": "และผู้ชายที่สั่งให้ลุงชัยคลาน… กำลังจะเดินเข้าห้องประชุมของผม"}]},
+
+    {"bg": "rain", "mood": "tense", "cam": "zin", "vignette": true,
+     "actors": [{"id": "tae", "x": 540, "s": 1.9, "expr": "m"}],
+     "lines": [{"who": "tae", "text": "พรุ่งนี้ตอนเซ็นสัญญา… ผมจะพาลุงชัยไปด้วย"}], "minDur": 4.2}
+  ]
+}

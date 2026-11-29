@@ -65,7 +65,7 @@
   "shirt": "#ffffff",
   "pants": "#3a3a46",
   "sub": "#ffe08a",
-  "voice": "XB0fDUnXU5powFXDhCwa"
+  "voice": "Xb7hH8MSUJpSbSDYk0k2"
  },
  "vo": {
   "name": "",
@@ -142,5 +142,17 @@
   "patch": "ส่งไว",
   "sub": "#b8f5c8",
   "voice": "TxGEqnHWrfWFTfGW9XjX"
+ },
+ "tee": {
+  "name": "เสี่ยตี๋",
+  "skin": "#f7d8bd",
+  "hair": "#1a1a1a",
+  "hairStyle": "slick",
+  "shirt": "#f28cb1",
+  "pants": "#f5f5f5",
+  "watch": true,
+  "sunglasses": true,
+  "sub": "#ffb38a",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  }
 }
