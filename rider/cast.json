@@ -154,5 +154,65 @@
   "sunglasses": true,
   "sub": "#ffb38a",
   "voice": "TX3LPaxmHKxFdv7VOQHJ"
+ },
+ "biw": {
+  "name": "บิว",
+  "skin": "#ecc19b",
+  "hair": "#2a2320",
+  "hairStyle": "short",
+  "shirt": "#23b26d",
+  "pants": "#3b4a5a",
+  "patch": "ส่งไว",
+  "helmet": true,
+  "sub": "#ffffff",
+  "voice": "bIHbv24MWmeRgasZH58o"
+ },
+ "biw_ceo": {
+  "name": "บิว",
+  "skin": "#ecc19b",
+  "hair": "#2a2320",
+  "hairStyle": "short",
+  "shirt": "#1b1b1b",
+  "pants": "#1b1b1b",
+  "tie": "#c0392b",
+  "watch": true,
+  "sub": "#ffffff",
+  "voice": "bIHbv24MWmeRgasZH58o"
+ },
+ "fern": {
+  "name": "เฟิร์น",
+  "skin": "#f7d2b6",
+  "hair": "#3b2416",
+  "hairStyle": "long",
+  "hairBack": true,
+  "shirt": "#ffd166",
+  "pants": "#ffd166",
+  "dress": true,
+  "sub": "#ffb3d1",
+  "voice": "XrExE9yKIg1WjnnlVkGX"
+ },
+ "pluem": {
+  "name": "ปลื้ม",
+  "skin": "#f0c49c",
+  "hair": "#151515",
+  "hairStyle": "slick",
+  "shirt": "#ffffff",
+  "pants": "#3a3a46",
+  "tie": "#1f3a5f",
+  "watch": true,
+  "sunglasses": true,
+  "sub": "#8fd0ff",
+  "voice": "ErXwobaYiN019PkySvjV"
+ },
+ "manager": {
+  "name": "ผู้จัดการโชว์รูม",
+  "skin": "#e8b98f",
+  "hair": "#6a6a6a",
+  "hairStyle": "short",
+  "shirt": "#2e3a52",
+  "pants": "#2e3a52",
+  "tie": "#c0392b",
+  "sub": "#ffe08a",
+  "voice": "VR6AewLTigWG4xSOukaG"
  }
 }

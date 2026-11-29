@@ -134,7 +134,6 @@ const BG = {
   parking(t) {
     g.fillStyle = '#3a3f4b'; g.fillRect(0, 0, W, GROUND);
     for (let i = 0; i < 4; i++) { g.fillStyle = 'rgba(255,240,200,.5)'; rr(80 + i * 260, 120, 160, 30, 8); g.fill(); g.fillStyle = 'rgba(255,240,200,.07)'; g.beginPath(); g.moveTo(90 + i * 260, 150); g.lineTo(-20 + i * 260, GROUND); g.lineTo(340 + i * 260, GROUND); g.lineTo(230 + i * 260, 150); g.fill(); }
-    rr(600, GROUND - 260, 440, 200, 40); fillStroke('#c0392b'); rr(660, GROUND - 330, 300, 100, 30); fillStroke('#9fc3e6'); for (const x of [690, 950]) { circ(x, GROUND - 50, 48); fillStroke('#222'); }
     g.fillStyle = '#2b2f38'; g.fillRect(0, GROUND, W, H); g.fillStyle = '#e8d35a'; for (let i = 0; i < 5; i++) g.fillRect(i * 240, GROUND + 120, 12, 200);
   },
   home(t) {
@@ -143,6 +142,13 @@ const BG = {
     rr(680, 220, 300, 380, 10); fillStroke('#b5d3e6');
     g.fillStyle = '#a8865f'; g.fillRect(0, GROUND, W, H);
     rr(520, GROUND - 200, 520, 160, 30); fillStroke('#7a5c8a'); rr(520, GROUND - 260, 520, 90, 30); fillStroke('#8d6c9e');
+  },
+  showroom(t) {
+    let gr = g.createLinearGradient(0, 0, 0, GROUND); gr.addColorStop(0, '#f7f7f7'); gr.addColorStop(1, '#e6eaef'); g.fillStyle = gr; g.fillRect(0, 0, W, GROUND);
+    rr(60, 120, 960, 130, 16); fillStroke(window.SIGNCOL || '#1b1b1b'); g.fillStyle = '#fff'; g.font = '800 76px Kanit'; g.textAlign = 'center'; g.fillText(window.SIGN || 'โชว์รูม', 540, 212);
+    for (let i = 0; i < 4; i++) { rr(60 + i * 245, 300, 220, 560, 6); fillStroke('rgba(190,215,235,.75)', 4); }
+    g.fillStyle = '#d9dde3'; g.fillRect(0, GROUND, W, H); g.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 6; i++) g.fillRect(i * 200, GROUND + 30, 120, 8);
+    drawCar(260, GROUND - 40, .8, '#c0392b'); drawCar(820, GROUND - 40, .8, '#1f3a5f');
   },
   boardroom() {
     let gr = g.createLinearGradient(0, 0, 0, GROUND); gr.addColorStop(0, '#d7e3ee'); gr.addColorStop(1, '#eef3f7');
@@ -156,6 +162,14 @@ const BG = {
   btable() { rr(-40, GROUND - 170, 1160, 60, 16); fillStroke('#5b4636'); g.fillStyle = '#4a382b'; g.fillRect(0, GROUND - 110, W, 120); },
 };
 
+function drawCar(x, y, s, color) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  rr(-220, -200, 440, 170, 50); fillStroke(color); rr(-140, -290, 280, 110, 40); fillStroke('#9fc3e6');
+  g.strokeStyle = OL; g.lineWidth = 6; g.beginPath(); g.moveTo(0, -290); g.lineTo(0, -180); g.stroke();
+  for (const wx of [-130, 130]) { circ(wx, -20, 54); fillStroke('#222'); circ(wx, -20, 20); fillStroke('#bbb', 4); }
+  circ(0, -120, 22); fillStroke('#e0e0e0', 4); g.strokeStyle = OL; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -142); g.lineTo(0, -98); g.moveTo(-19, -109); g.lineTo(0, -120); g.lineTo(19, -109); g.stroke();
+  g.restore();
+}
 function drawBike(x, y, s, color) {
   g.save(); g.translate(x, y); g.scale(s, s);
   for (const wx of [-150, 150]) { circ(wx, -60, 62); fillStroke('#333'); circ(wx, -60, 24); fillStroke('#bbb', 4); }
@@ -306,6 +320,7 @@ function frame(T) {
     if (speaking && speaking.expr && speaking.expr[a.id]) a2.expr = speaking.expr[a.id];
     if (speaking && speaking.pose && speaking.pose[a.id]) a2.pose = speaking.pose[a.id];
     if (a.id === 'bike') { drawBike(a2.x, GROUND + 10, a.s || 1, '#23b26d'); continue; }
+    if (a.id === 'car') { drawCar(a2.x, GROUND - 10, a.s || 1, a.color || '#1b1b1b'); continue; }
     drawPerson(a2, T, speaking && (speaking.who === a.id || a.id.startsWith(speaking.who + '_')));
   }
   if ((sc.fx || []).includes('coins') && t >= (sc.coinsAt || .5)) coins(t, clamp((t - (sc.coinsAt || .5)) / 1.2, 0, 1));
