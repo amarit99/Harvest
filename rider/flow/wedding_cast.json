@@ -1,0 +1,8 @@
+{
+ "nat": {"name":"นัท","skin":"#ecc19b","hair":"#2a2320","hairStyle":"short","shirt":"#23b26d","pants":"#3b4a5a","patch":"ส่งไว","sub":"#ffffff","voice":"bIHbv24MWmeRgasZH58o"},
+ "praewa": {"name":"แพรวา","skin":"#f7d2b6","hair":"#2a2320","hairStyle":"bun","shirt":"#ffffff","pants":"#ffffff","dress":true,"tiara":true,"sub":"#ffb3d1","voice":"XrExE9yKIg1WjnnlVkGX"},
+ "praewa_casual": {"name":"แพรวา","skin":"#f7d2b6","hair":"#2a2320","hairStyle":"long","hairBack":true,"shirt":"#f3e3c3","pants":"#4a6fa5","sub":"#ffb3d1","voice":"XrExE9yKIg1WjnnlVkGX"},
+ "kan": {"name":"กันต์","skin":"#f0c49c","hair":"#151515","hairStyle":"slick","shirt":"#fbf8f0","pants":"#fbf8f0","bowtie":"#1b1b1b","watch":true,"mustache":true,"sub":"#8fd0ff","voice":"ErXwobaYiN019PkySvjV"},
+ "manager": {"name":"ผู้จัดการ","skin":"#e8b98f","hair":"#2a2320","hairStyle":"bun","shirt":"#2e3a52","pants":"#2e3a52","sub":"#ffe08a","voice":"Xb7hH8MSUJpSbSDYk0k2"},
+ "vo": {"name":"","sub":"#ffffff","voice":"bIHbv24MWmeRgasZH58o"}
+}
