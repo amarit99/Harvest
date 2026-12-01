@@ -1,0 +1,77 @@
+{
+  "title": "แหวนเพชรปลอม (ตอนเดียวจบ)",
+  "next": null,
+  "sign": "เพชรมณี",
+  "scenes": [
+    {"bg": "restaurant", "table": true, "mood": "tense", "cam": "zin", "fx": ["sparkle"],
+     "actors": [{"id": "biw", "x": 150, "expr": "x", "item": "bag"}, {"id": "mind", "x": 470, "expr": "h"}, {"id": "james", "x": 790, "expr": "m", "pose": "kneel", "item": "ring"}],
+     "pops": [{"text": "แฟนรับแหวนเพชรต่อหน้าผม", "at": 0.0, "y": 300, "size": 84, "rot": 0, "color": "#ffd23f"}],
+     "lines": [{"who": "vo", "text": "แฟนผมรับแหวนเพชรจากผู้ชายอื่น… ตอนที่ผมถือข้าวมาส่ง"}]},
+
+    {"bg": "restaurant", "table": true, "mood": "tense",
+     "actors": [{"id": "biw", "x": 150, "expr": "s", "item": "bag"}, {"id": "mind", "x": 470, "expr": "m", "pose": "hips"}, {"id": "james", "x": 790, "expr": "m"}],
+     "pops": [{"text": "5 กะรัต · ฿2 ล้าน", "at": 0.6, "y": 360, "size": 110}],
+     "lines": [{"who": "mind", "text": "ขอโทษนะต้น… เขาให้แหวนห้ากะรัต แล้วเธอให้อะไรฉันได้"}]},
+
+    {"bg": "restaurant", "table": true, "mood": "tense", "fx": ["coins"], "coinsLine": 0, "sfx": [{"name": "coin", "line": 0, "off": 0.8}],
+     "actors": [{"id": "biw", "x": 150, "expr": "x", "item": "bag"}, {"id": "mind", "x": 470, "expr": "h"}, {"id": "james", "x": 790, "expr": "m", "pose": "throw"}],
+     "lines": [{"who": "james", "text": "ค่าส่งข้าว… ก้มเก็บเอาเองนะ"}]},
+
+    {"bg": "restaurant", "table": true, "mood": "sad", "cam": "zin",
+     "actors": [{"id": "biw", "x": 420, "s": 1.4, "expr": "s", "pose": "kneel"}],
+     "lines": [{"who": "vo", "text": "ผมก้มเก็บเหรียญ… แต่สายตาผม จ้องอยู่ที่แหวนวงนั้น"},
+               {"who": "vo", "text": "เพราะประกายของมัน… ไม่ใช่เพชร"}]},
+
+    {"card": "สองวันต่อมา", "mood": "none", "lines": [{"who": "vo", "text": "สองวันต่อมา"}], "sfx": [{"name": "hit", "at": 0}]},
+
+    {"bg": "jewelry", "mood": "triumph", "fx": ["flash"],
+     "actors": [{"id": "james", "x": 180, "expr": "x"}, {"id": "mind", "x": 440, "expr": "x"}, {"id": "jmgr", "x": 680, "expr": "n", "pose": "kneel"}, {"id": "biw_ceo", "x": 900, "expr": "n", "pose": "hips"}],
+     "pops": [{"text": "เจ้าของร้านเพชร 20 สาขา", "at": 0.5, "y": 360, "size": 90}],
+     "lines": [{"who": "vo", "text": "แหวนวงนั้น… ถูกเอามาประเมินราคา ที่ร้านของผมเอง"}]},
+
+    {"card": "สองวันก่อน", "mood": "none", "lines": [{"who": "vo", "text": "ย้อนไปสองวันก่อน"}], "sfx": [{"name": "hit", "at": 0}]},
+
+    {"bg": "street", "mood": "light", "tag": "ต้น",
+     "actors": [{"id": "bike", "x": 500, "s": 1.25}, {"id": "biw", "x": 540, "expr": "n"}],
+     "lines": [{"who": "vo", "text": "ผมชื่อต้น… ร้านเพชรยี่สิบสาขา แม่สร้างไว้ให้ผม"},
+               {"who": "vo", "text": "แต่ผมยังวิ่งส่งข้าวทุกเย็น… เพราะสัญญากับแม่ ว่าจะไม่ลืมว่าเราเริ่มจากศูนย์"}]},
+
+    {"bg": "room", "mood": "tense", "sfx": [{"name": "ring", "at": 0}],
+     "actors": [{"id": "biw", "x": 540, "s": 1.45, "expr": "n", "pose": "phone"}],
+     "pops": [{"text": "ราคาจริง ฿8,000", "at": 4.8, "y": 380, "color": "#ff5a5a", "size": 110}],
+     "lines": [{"who": "biw", "text": "ผู้จัดการครับ… แหวนห้ากะรัตจากร้านนั้น ช่วยเช็กใบรับรองให้หน่อย"},
+               {"who": "jmgr", "text": "ใบรับรองปลอมค่ะท่าน… เป็นเพชรรัสเซีย ราคาแปดพันบาท", "expr": {"biw": "x"}}]},
+
+    {"bg": "jewelry", "mood": "tense", "tag": "เพชรมณี · เช้าวันต่อมา",
+     "actors": [{"id": "mind", "x": 220, "expr": "h", "item": "ring"}, {"id": "james", "x": 480, "expr": "n"}, {"id": "jmgr", "x": 820, "expr": "n"}],
+     "lines": [{"who": "mind", "text": "ช่วยประเมินราคาแหวนวงนี้หน่อยค่ะ… สองล้านใช่ไหมคะ"},
+               {"who": "jmgr", "text": "เพชรรัสเซียค่ะคุณ… ราคาประมาณแปดพันบาท", "expr": {"mind": "x", "james": "x"}}]},
+
+    {"bg": "jewelry", "mood": "tense", "fx": ["shake"],
+     "actors": [{"id": "mind", "x": 220, "expr": "a", "item": "ring"}, {"id": "james", "x": 480, "expr": "a", "pose": "point"}, {"id": "jmgr", "x": 820, "expr": "n"}],
+     "lines": [{"who": "mind", "text": "แปดพัน?! เจมส์… คุณบอกว่าสองล้าน!"},
+               {"who": "james", "text": "ร้านนี้มั่ว! ผมซื้อมาสองล้านจริง ๆ!"}]},
+
+    {"bg": "jewelry", "mood": "triumph", "fx": ["flash"],
+     "actors": [{"id": "mind", "x": 160, "expr": "x"}, {"id": "james", "x": 400, "expr": "x"}, {"id": "jmgr", "x": 640, "expr": "n", "pose": "kneel"}, {"id": "biw_ceo", "x": 880, "expr": "n", "enter": "right"}],
+     "pops": [{"text": "เจ้าของร้าน", "at": 0.6, "y": 360, "size": 120}],
+     "lines": [{"who": "biw", "text": "ร้านนี้ไม่เคยมั่วครับ… เพราะผมเป็นเจ้าของ"},
+               {"who": "mind", "text": "ต้น…?! ร้านนี้… เป็นของเธอเหรอ"}]},
+
+    {"bg": "jewelry", "mood": "triumph", "cam": "zin",
+     "actors": [{"id": "biw_ceo", "x": 540, "s": 1.65, "expr": "n"}],
+     "lines": [{"who": "biw", "text": "คนที่ให้เพชรปลอม… ไม่ได้ปลอมแค่แหวนหรอกครับ"}]},
+
+    {"bg": "jewelry", "mood": "sad",
+     "actors": [{"id": "mind", "x": 300, "expr": "c"}, {"id": "biw_ceo", "x": 760, "expr": "s"}],
+     "lines": [{"who": "mind", "text": "ต้น… ฉันขอโทษ เรากลับมาเหมือนเดิมได้ไหม"},
+               {"who": "biw", "text": "ห้าปีที่ผมให้ใจจริง… เธอบอกว่าไม่มีค่า"},
+               {"who": "biw", "text": "แต่แหวนแปดพันวงนั้น… เธอบอกว่าล้ำค่า"}]},
+
+    {"bg": "street", "mood": "light", "fx": ["sparkle"], "cam": "zout",
+     "actors": [{"id": "bike", "x": 500, "s": 1.25}, {"id": "biw", "x": 540, "expr": "h", "pose": "wave"}],
+     "pops": [{"text": "ถ้าเป็นคุณ… จะให้อภัยเธอไหม?", "at": 3.6, "y": 380, "size": 80, "rot": 0, "color": "#ffd23f"}],
+     "lines": [{"who": "vo", "text": "ของแท้… ไม่จำเป็นต้องแวววาว"},
+               {"who": "vo", "text": "ถ้าเป็นคุณ… จะให้อภัยเธอไหม? คอมเมนต์บอกผมหน่อย"}], "minDur": 6.5}
+  ]
+}

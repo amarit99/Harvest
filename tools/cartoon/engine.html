@@ -157,6 +157,13 @@ const BG = {
     for (let i = 0; i <= 12; i++) { const a = Math.PI + i * Math.PI / 12; circ(540 + Math.cos(a) * 360, 980 + Math.sin(a) * 360, 34); fillStroke(i % 2 ? '#ffffff' : '#f7a8b8', 4); }
     g.fillStyle = '#e9cdb8'; g.fillRect(0, GROUND, W, H); rr(380, GROUND, 320, H - GROUND, 0); g.fillStyle = '#c0392b'; g.fill();
   },
+  jewelry(t) {
+    let gr = g.createLinearGradient(0, 0, 0, GROUND); gr.addColorStop(0, '#2b2340'); gr.addColorStop(1, '#3d3157'); g.fillStyle = gr; g.fillRect(0, 0, W, GROUND);
+    rr(60, 120, 960, 130, 16); fillStroke('#c9a227'); g.fillStyle = '#fff'; g.font = '800 76px Kanit'; g.textAlign = 'center'; g.fillText(window.SIGN || 'ร้านเพชร', 540, 212);
+    for (let i = 0; i < 3; i++) { rr(60 + i * 330, 320, 300, 380, 12); fillStroke('rgba(255,255,255,.12)', 4); for (let k = 0; k < 6; k++) { const x = 110 + i * 330 + (k % 3) * 90, y = 420 + Math.floor(k / 3) * 150; circ(x, y, 26); g.lineWidth = 7; g.strokeStyle = '#e8c547'; g.stroke(); g.fillStyle = `rgba(220,240,255,${.6 + .4 * Math.sin(t * 4 + k + i)})`; star(x, y - 30, 14); } }
+    g.fillStyle = '#1f1a2e'; g.fillRect(0, GROUND, W, H);
+    rr(-20, GROUND - 230, 1120, 230, 10); fillStroke('rgba(190,220,240,.35)', 6); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, GROUND - 225, W, 10);
+  },
   boardroom() {
     let gr = g.createLinearGradient(0, 0, 0, GROUND); gr.addColorStop(0, '#d7e3ee'); gr.addColorStop(1, '#eef3f7');
     g.fillStyle = gr; g.fillRect(0, 0, W, GROUND);

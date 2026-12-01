@@ -214,5 +214,40 @@
   "tie": "#c0392b",
   "sub": "#ffe08a",
   "voice": "VR6AewLTigWG4xSOukaG"
+ },
+ "mind": {
+  "name": "มายด์",
+  "skin": "#f7d2b6",
+  "hair": "#5a3220",
+  "hairStyle": "long",
+  "hairBack": true,
+  "shirt": "#9b5de5",
+  "pants": "#9b5de5",
+  "dress": true,
+  "sub": "#e0b8ff",
+  "voice": "XrExE9yKIg1WjnnlVkGX"
+ },
+ "james": {
+  "name": "เจมส์",
+  "skin": "#f0c49c",
+  "hair": "#151515",
+  "hairStyle": "slick",
+  "shirt": "#2c4a7a",
+  "pants": "#2c4a7a",
+  "tie": "#c9a227",
+  "watch": true,
+  "sunglasses": true,
+  "sub": "#8fd0ff",
+  "voice": "ErXwobaYiN019PkySvjV"
+ },
+ "jmgr": {
+  "name": "ผู้จัดการร้าน",
+  "skin": "#e8b98f",
+  "hair": "#2a2320",
+  "hairStyle": "bun",
+  "shirt": "#1f1f1f",
+  "pants": "#1f1f1f",
+  "sub": "#ffe08a",
+  "voice": "Xb7hH8MSUJpSbSDYk0k2"
  }
 }

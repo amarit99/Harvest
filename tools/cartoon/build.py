@@ -29,9 +29,16 @@ SFX = {
 
 
 def post(path, body, out):
-    req = urllib.request.Request(EL + path, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=180) as r, open(out, "wb") as f:
-        f.write(r.read())
+    import time
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(EL + path, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                data = r.read()
+            open(out, "wb").write(data); return
+        except Exception as e:
+            print("retry", attempt + 1, e); time.sleep(20 * (attempt + 1))
+    raise RuntimeError("ElevenLabs request failed after retries: " + path)
 
 
 def dur(f):
