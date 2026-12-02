@@ -1,0 +1,79 @@
+{
+ "title": "แฟนใหม่ของแฟนเก่า (ตอนเดียวจบ)",
+ "next": null,
+ "scenes": [
+  {"bg": "restaurant", "table": true, "mood": "tense", "cam": "zin",
+   "actors": [{"id": "tae", "x": 170, "expr": "s", "item": "bag"}, {"id": "mint", "x": 520, "expr": "m", "pose": "hips"}, {"id": "kon", "x": 860, "expr": "m"}],
+   "pops": [{"text": "แฟนเก่าพาแฟนใหม่มาเยาะเย้ยผม", "at": 0.0, "y": 300, "size": 60, "rot": 0, "color": "#ffd23f"}],
+   "lines": [{"who": "vo", "text": "แฟนเก่าสั่งข้าว… ให้ผมไปส่ง เพื่อให้ผมเห็นแฟนใหม่ของเธอ"}]},
+
+  {"bg": "restaurant", "table": true, "mood": "tense",
+   "actors": [{"id": "tae", "x": 170, "expr": "s", "item": "bag"}, {"id": "mint", "x": 520, "expr": "m", "pose": "point"}, {"id": "kon", "x": 860, "expr": "h"}],
+   "pops": [{"text": "พอร์ตหุ้น ฿100 ล้าน", "at": 0.8, "y": 360, "size": 100}],
+   "lines": [{"who": "mint", "text": "เต้ นี่คุณกร… พอร์ตหุ้นร้อยล้าน คนที่ดีกว่าเธอสิบเท่า"}]},
+
+  {"bg": "restaurant", "table": true, "mood": "tense", "fx": ["coins"], "coinsLine": 0,
+   "sfx": [{"name": "coin", "line": 0, "off": 0.8}],
+   "actors": [{"id": "tae", "x": 170, "expr": "x", "item": "bag"}, {"id": "mint", "x": 520, "expr": "h"}, {"id": "kon", "x": 860, "expr": "m", "pose": "throw"}],
+   "lines": [{"who": "kon", "text": "ทิปครับคุณไรเดอร์… ก้มเก็บเอาเองนะ"}]},
+
+  {"bg": "restaurant", "table": true, "mood": "sad", "cam": "zin",
+   "phone": {"title": "กำไรทอง 💰", "body": ["ลงทุนวันนี้", "กำไร 30% ต่อเดือน", "โอนเลย ไม่มีความเสี่ยง"], "color": "#c9a227"},
+   "actors": [{"id": "tae", "x": 420, "s": 1.4, "expr": "s", "pose": "kneel"}],
+   "lines": [{"who": "vo", "text": "ผมก้มเก็บเหรียญ… แต่ผมเห็นจอมือถือของเขา"},
+             {"who": "vo", "text": "แอปลงทุน กำไรสามสิบเปอร์เซ็นต์ต่อเดือน… ไม่มีอยู่จริง"}]},
+
+  {"card": "สามวันต่อมา", "mood": "none", "lines": [{"who": "vo", "text": "สามวันต่อมา"}], "sfx": [{"name": "hit", "at": 0}]},
+
+  {"bg": "lobby", "mood": "sad", "fx": ["flash"],
+   "actors": [{"id": "mint", "x": 300, "expr": "c"}, {"id": "tae_ceo", "x": 760, "expr": "n", "pose": "hips"}],
+   "pops": [{"text": "โดนโกง ฿800,000", "at": 0.5, "y": 360, "color": "#ff5a5a", "size": 100}],
+   "lines": [{"who": "vo", "text": "ผู้หญิงที่เคยหัวเราะเยาะผม… มายืนร้องไห้หน้าบริษัทของผม"}]},
+
+  {"card": "สามวันก่อน", "mood": "none", "lines": [{"who": "vo", "text": "ย้อนไปสามวันก่อน"}], "sfx": [{"name": "hit", "at": 0}]},
+
+  {"bg": "street", "mood": "light", "tag": "เต้",
+   "actors": [{"id": "bike", "x": 500, "s": 1.25}, {"id": "tae", "x": 540, "expr": "n"}],
+   "pops": [{"text": "เจ้าของแอปส่งไว", "at": 0.8, "y": 360, "size": 100}],
+   "lines": [{"who": "vo", "text": "ผมชื่อเต้… เจ้าของแอปส่งไว แต่ทุกวันจันทร์ ผมยังใส่ชุดไรเดอร์ออกวิ่งงาน"},
+             {"who": "vo", "text": "มิ้นรู้ว่าผมเป็นใคร… แต่เธอเลือกจะดูถูกงานที่ผมรัก"}]},
+
+  {"bg": "room", "mood": "tense", "sfx": [{"name": "ring", "at": 0}],
+   "actors": [{"id": "tae", "x": 540, "s": 1.45, "expr": "n", "pose": "phone"}],
+   "pops": [{"text": "แก๊งหลอกลงทุน!", "at": 5.2, "y": 380, "color": "#ff5a5a", "size": 110}],
+   "lines": [{"who": "tae", "text": "นิดา ช่วยเช็กแอปชื่อกำไรทองให้หน่อย"},
+             {"who": "nida", "text": "แก๊งหลอกลงทุนค่ะท่าน… ตำรวจไซเบอร์กำลังตามตัวคนชื่อกรอยู่", "expr": {"tae": "x"}}]},
+
+  {"bg": "street", "mood": "tense",
+   "actors": [{"id": "tae", "x": 300, "expr": "s"}, {"id": "mint", "x": 760, "expr": "a", "pose": "hips"}],
+   "lines": [{"who": "tae", "text": "มิ้น อย่าโอนเงินให้เขาอีกนะ… เขาเป็นมิจฉาชีพ"},
+             {"who": "mint", "text": "อิจฉาที่ฉันได้คนรวยกว่าล่ะสิ… ไม่ต้องมายุ่ง!"}]},
+
+  {"bg": "lobby", "mood": "sad",
+   "actors": [{"id": "mint", "x": 300, "expr": "c"}, {"id": "tae_ceo", "x": 760, "expr": "s"}],
+   "lines": [{"who": "mint", "text": "เต้… เขาหายไปพร้อมเงินทั้งหมดของฉัน"},
+             {"who": "tae", "text": "ผมเตือนแล้ว… แต่ผมไม่ได้มาเพื่อซ้ำเติมมิ้นหรอก"}]},
+
+  {"bg": "lobby", "mood": "triumph", "fx": ["flash"],
+   "actors": [{"id": "mint", "x": 200, "expr": "x"}, {"id": "tae_ceo", "x": 540, "expr": "n", "pose": "hips"}, {"id": "nida", "x": 860, "expr": "h", "item": "folder"}],
+   "pops": [{"text": "จับได้แล้ว!", "at": 3.0, "y": 360, "size": 120, "color": "#ffd23f"}],
+   "lines": [{"who": "nida", "text": "ท่านคะ ตำรวจจับคุณกรได้แล้ว… จากหลักฐานที่ท่านส่งไป"},
+             {"who": "mint", "text": "เธอ… ช่วยฉันตั้งแต่วันนั้นเลยเหรอ"}]},
+
+  {"bg": "lobby", "mood": "triumph", "cam": "zin",
+   "actors": [{"id": "tae_ceo", "x": 540, "s": 1.65, "expr": "n"}],
+   "lines": [{"who": "tae", "text": "เงินซื้อแฟนใหม่ได้นะมิ้น… แต่ซื้อคนจริงใจไม่ได้หรอก"}]},
+
+  {"bg": "lobby", "mood": "sad",
+   "actors": [{"id": "mint", "x": 300, "expr": "c"}, {"id": "tae_ceo", "x": 760, "expr": "s"}],
+   "lines": [{"who": "mint", "text": "เต้… เรากลับมาเหมือนเดิมได้ไหม"},
+             {"who": "tae", "text": "ผมไม่ได้โกรธ… แต่ผมไม่ได้รักแล้ว"}]},
+
+  {"bg": "street", "mood": "light", "fx": ["sparkle"], "cam": "zout",
+   "actors": [{"id": "bike", "x": 500, "s": 1.25}, {"id": "tae", "x": 540, "expr": "h", "pose": "wave"}],
+   "pops": [{"text": "ถ้าเป็นคุณ… จะช่วยแฟนเก่าไหม?", "at": 3.4, "y": 380, "size": 76, "rot": 0, "color": "#ffd23f"}],
+   "lines": [{"who": "vo", "text": "คนที่เคยทิ้งเรา… ไม่ได้ทำให้เราต้องทิ้งความดี"},
+             {"who": "vo", "text": "ถ้าเป็นคุณ… จะช่วยแฟนเก่าที่เคยดูถูกคุณไหม? คอมเมนต์บอกผมหน่อย"}],
+   "minDur": 6.5}
+ ]
+}

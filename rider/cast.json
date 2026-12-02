@@ -249,5 +249,18 @@
   "pants": "#6d4c57",
   "sub": "#ffe08a",
   "voice": "Xb7hH8MSUJpSbSDYk0k2"
+ },
+ "kon": {
+  "name": "กร",
+  "skin": "#f0c49c",
+  "hair": "#151515",
+  "hairStyle": "slick",
+  "shirt": "#7a1f3d",
+  "pants": "#1f1f26",
+  "tie": "#c9a227",
+  "watch": true,
+  "sunglasses": true,
+  "sub": "#ffb38a",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ"
  }
 }
