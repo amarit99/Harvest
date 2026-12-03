@@ -74,6 +74,21 @@
   #outro .big{font-size:96px;font-weight:800;color:var(--gold);line-height:1.15}
   #outro .mid{font-size:56px;margin-top:30px}
   #outro .note{font-family:'Sarabun';font-size:34px;color:var(--muted);margin-top:80px}
+  /* พิธีตั้งจิตอธิษฐาน: ไพ่คว่ำเรียงเป็นวงกลม */
+  #ritual{position:absolute;inset:0;opacity:0}
+  .mini{position:absolute;left:0;top:0;width:120px;height:186px;margin:-93px 0 0 -60px;border-radius:12px;background:#22124a;border:5px solid var(--gold2);
+    box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px rgba(243,207,115,.25);display:flex;align-items:center;justify-content:center}
+  .mini::after{content:"";width:34px;height:34px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px #22124a,0 0 0 9px var(--gold)}
+  .ritual-lenormand .mini{background:#0f3d47;border-color:#2d8c9a}
+  .ritual-lenormand .mini::after{box-shadow:0 0 0 6px #0f3d47,0 0 0 9px var(--gold)}
+  #rGlow{position:absolute;left:540px;top:900px;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,232,170,.55) 0%,rgba(243,207,115,.18) 40%,rgba(243,207,115,0) 70%)}
+  .rText{position:absolute;left:0;right:0;top:840px;text-align:center;font-size:64px;font-weight:600;line-height:1.2;text-shadow:0 4px 24px rgba(0,0,0,.8);opacity:0}
+  #rCount{top:760px;font-size:200px;font-weight:800;color:var(--gold)}
+  #rCountLbl{top:1000px;font-size:54px}
+  #rTop{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:84px;font-weight:800;color:var(--gold);text-shadow:0 4px 30px rgba(243,207,115,.4)}
+  #rBottom{position:absolute;left:0;right:0;top:1480px;text-align:center;font-size:44px;color:var(--muted)}
+  #flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 47%,#fff6dc 0%,rgba(255,246,220,.6) 30%,rgba(255,246,220,0) 70%);opacity:0;pointer-events:none}
   #progress{position:absolute;left:0;bottom:0;height:10px;background:var(--gold)}
 </style>
 </head>
@@ -91,6 +106,18 @@
     <div class="dots" id="introDots"></div>
     <div class="hint" id="introDate"></div>
   </div>
+
+  <div id="ritual">
+    <div id="rTop">ตั้งจิตก่อนเปิดไพ่</div>
+    <div id="rGlow"></div>
+    <div id="rRing"></div>
+    <div class="rText" id="rT1">หายใจลึก ๆ<br>ตั้งจิตให้มั่น 🙏</div>
+    <div class="rText" id="rT2">นึกถึง<br>วันเกิดของคุณ</div>
+    <div class="rText" id="rCount"></div>
+    <div class="rText" id="rCountLbl">อธิษฐานในใจ</div>
+    <div id="rBottom">แล้วดูไพ่ของวันเกิดคุณ</div>
+  </div>
+  <div id="flash"></div>
 
   <div id="main">
     <div id="title" class="abs">
@@ -234,8 +261,10 @@ document.getElementById("stats").insertAdjacentHTML("afterbegin", TOPICS.map((k,
 const ROW_GAP = TOPICS.length>4 ? .3 : .45;
 const T_LUCKY = 1.9 + (TOPICS.length-1)*ROW_GAP + .9;
 const T_CAP = T_LUCKY + .4, T_ADV = T_CAP + 1.4;
-const INTRO=2.5, OUTRO=3, PER = Math.max(7.5, HAS_ADVICE ? T_ADV + 3.8 : T_CAP + 3.2);
-const TOTAL = INTRO + DATA.days.length*PER + OUTRO;
+const RITUAL = DATA.ritual === false ? 0 : 6.5;   // ใส่ ritual:false ใน DATA เพื่อปิดช่วงอธิษฐาน
+const MINI_N = 16;
+const INTRO=2.5, OUTRO=3, PER =Math.max(7.5, HAS_ADVICE ? T_ADV + 3.8 : T_CAP + 3.2);
+const TOTAL = INTRO + RITUAL + DATA.days.length*PER + OUTRO;
 window.TOTAL = TOTAL;
 
 const $=id=>document.getElementById(id);
@@ -246,6 +275,45 @@ const seg=(t,a,b)=>ease((t-a)/(b-a));
 // static setup
 $("date").textContent=DATA.date; $("introDate").textContent=DATA.date;
 $("card").classList.add(DECK);
+$("ritual").classList.add("ritual-"+DECK);
+$("rRing").innerHTML=Array.from({length:MINI_N},()=>`<div class="mini"></div>`).join("");
+const MINIS=[...document.querySelectorAll(".mini")];
+
+/* ช่วงตั้งจิต: rt = เวลาภายในช่วง 0..RITUAL */
+function renderRitual(rt){
+  const R=RITUAL, el=$("ritual");
+  if(R===0 || rt<0 || rt>R){ el.style.opacity=0; $("flash").style.opacity=0; return; }
+  el.style.opacity = seg(rt,0,.4)*(1-seg(rt,R-.5,R));
+  const cx=540, cy=900;
+  const gather = seg(rt,R-1.5,R-.6);           // ไพ่รวมเข้ากลาง
+  const spin = rt*.5 + gather*gather*4;          // หมุนช้า แล้วเร่งตอนรวม
+  MINIS.forEach((m,i)=>{
+    const open = seg(rt,.1+i*.04,.9+i*.04);      // กางออกจากกลางทีละใบ
+    const r = 360*open*(1-gather);
+    const a = i/MINI_N*Math.PI*2 + spin - Math.PI/2;
+    const x = cx+Math.cos(a)*r, y = cy+Math.sin(a)*r;
+    const bob = Math.sin(rt*2+i)*6*(1-gather);
+    m.style.transform=`translate(${x}px,${y+bob}px) rotate(${a*180/Math.PI+90}deg) scale(${(.5+.5*open)*(1-.6*gather)})`;
+    m.style.opacity = open*(1-seg(rt,R-.8,R-.5));
+  });
+  const pulse = 1+.06*Math.sin(rt*3);
+  $("rGlow").style.transform=`scale(${(.6+.4*seg(rt,0,1))*pulse + gather*.6})`;
+  $("rGlow").style.opacity = .7+.3*gather;
+  const win=(a,b)=>seg(rt,a,a+.35)*(1-seg(rt,b-.35,b));
+  $("rTop").style.opacity=win(.2,R-1.4);
+  $("rBottom").style.opacity=win(1.2,R-1.4);
+  $("rT1").style.opacity=win(.5,2.4);
+  $("rT2").style.opacity=win(2.4,3.9);
+  // นับถอยหลัง 3-2-1
+  const cs=3.9, step=.55, k=Math.floor((rt-cs)/step);
+  const inCount = rt>=cs && k<3;
+  $("rCount").textContent = inCount ? String(3-k) : "";
+  $("rCount").style.opacity = inCount ? 1 : 0;
+  $("rCount").style.transform = inCount ? `scale(${1.4-.4*seg(rt,cs+k*step,cs+k*step+.25)})` : "";
+  $("rCountLbl").style.opacity = win(cs,cs+3*step+.2);
+  // แสงวาบตอนจบ ก่อนเปิดไพ่ใบแรก
+  $("flash").style.opacity = seg(rt,R-.7,R-.35)*(1-seg(rt,R-.35,R+.01));
+}
 $("introMid").textContent=`เปิด${DECK_NAME[DECK]} ตามวันเกิด`;
 document.querySelector("#title .t2").textContent=`${DECK_NAME[DECK]} ตามวันเกิด`;
 $("introDots").innerHTML=DATA.days.map(d=>`<i style="background:${d.dayColor}"></i>`).join("");
@@ -280,8 +348,9 @@ function render(t){
   intro.style.opacity=io; intro.style.transform=`scale(${.9+.1*seg(t,0,.6)})`;
   // outro
   const ot=t-(TOTAL-OUTRO); outro.style.opacity=ot>0?seg(ot,0,.5):0; outro.style.transform=`translateY(${(1-seg(ot,0,.5))*60}px)`;
+  renderRitual(t-INTRO);
   // main
-  const mt=t-INTRO;
+  const mt=t-INTRO-RITUAL;
   if(mt<0 || ot>0){ main.style.opacity= ot>0 ? 1-seg(ot,0,.3) : 0; if(mt<0) return; }
   else main.style.opacity=1;
   const i=Math.min(DATA.days.length-1,Math.floor(mt/PER)), lt=mt-i*PER;
