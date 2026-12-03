@@ -55,6 +55,14 @@
   #lucky b{color:var(--ink);font-weight:600}
   #lucky .chip{display:inline-block;padding:0 18px;border-radius:12px;color:#1b0f33;font-weight:800;margin-left:8px}
   #caption{top:1690px;font-size:56px;font-weight:600;padding:0 60px;line-height:1.25;text-shadow:0 4px 20px rgba(0,0,0,.8)}
+  #advice{position:absolute;left:60px;right:60px;top:1660px;padding:18px 30px;border-radius:22px;background:rgba(243,207,115,.12);border:2px solid rgba(243,207,115,.5);font-size:36px;line-height:1.35;opacity:0}
+  #advice .h{color:var(--gold);font-weight:600}
+  /* โหมดหลายหัวข้อ (>4): ดาว 2 คอลัมน์ ไพ่เล็กลง */
+  .compact #stats{left:50px;right:50px;top:1175px;padding:18px 30px;display:grid;grid-template-columns:1fr 1fr;column-gap:50px}
+  .compact .row{font-size:36px;height:58px}
+  .compact .row .stars span{font-size:38px;margin-left:3px}
+  .compact #lucky{grid-column:1 / -1;font-size:34px;margin-top:6px}
+  .compact #caption{top:1548px;font-size:50px}
   #caption em{font-style:normal;color:#1b0f33;background:var(--gold);padding:0 14px;border-radius:10px}
   /* intro / outro */
   .full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -100,12 +108,10 @@
       <div class="face front"><div class="pc" id="cPc"></div><div class="num" id="cNum"></div><svg id="cArt" width="300" height="360" viewBox="0 0 300 360"></svg><div class="en" id="cEn"></div><div class="th" id="cTh"></div></div>
     </div></div>
     <div id="stats">
-      <div class="row" id="r0"><span>การงาน</span><span class="stars"></span></div>
-      <div class="row" id="r1"><span>การเงิน</span><span class="stars"></span></div>
-      <div class="row" id="r2"><span>ความรัก</span><span class="stars"></span></div>
       <div id="lucky"><span>สีมงคล <span class="chip" id="lColor"></span></span><span>เลขนำโชค <b id="lNum"></b></span></div>
     </div>
     <div id="caption" class="abs"></div>
+    <div id="advice"><div><span class="h">⚠️ ระวัง:</span> <span id="aWarn"></span></div><div><span class="h">💡 ไพ่แนะนำ:</span> <span id="aTip"></span></div></div>
   </div>
 
   <div id="outro" class="full">
@@ -214,8 +220,21 @@ const ART = {
   hermit: ()=>`<path d="M150 60 L230 330 H70Z" fill="#8b7fb3" stroke="${K}" stroke-width="4"/><circle cx="150" cy="95" r="28" fill="#fbf1d6" stroke="${K}" stroke-width="4"/><rect x="205" y="170" width="40" height="55" rx="6" fill="${G}" stroke="${K}" stroke-width="4"/>`+rays(225,197,32,52,8,G,5)
 };
 
+/* หัวข้อดวง: เลือกใน DATA.topics ได้ตามต้องการ (ค่าดาว 1–5 ใส่ในแต่ละวันด้วย key เดียวกัน)
+   มากกว่า 4 หัวข้อจะจัดเป็น 2 คอลัมน์อัตโนมัติ */
+const TOPIC_LABEL = {work:"การงาน", money:"การเงิน", love:"ความรัก", health:"สุขภาพ/ใจ", study:"การเรียน",
+  family:"ครอบครัว", travel:"เดินทาง/ย้าย", luck:"โชคลาภ"};
+const TOPICS = DATA.topics || ["work","money","love"];
+const HAS_ADVICE = DATA.days.some(d=>d.warn||d.tip);
+if(TOPICS.length>4) document.getElementById("main").classList.add("compact");
+const CARD_SCALE = TOPICS.length>4 ? .8 : 1;
+document.getElementById("stats").insertAdjacentHTML("afterbegin", TOPICS.map((k,j)=>`<div class="row" id="r${j}"><span>${TOPIC_LABEL[k]||k}</span><span class="stars"></span></div>`).join(""));
+
 /* ---------- timeline ---------- */
-const INTRO=2.5, PER=7.5, OUTRO=3;
+const ROW_GAP = TOPICS.length>4 ? .3 : .45;
+const T_LUCKY = 1.9 + (TOPICS.length-1)*ROW_GAP + .9;
+const T_CAP = T_LUCKY + .4, T_ADV = T_CAP + 1.4;
+const INTRO=2.5, OUTRO=3, PER = Math.max(7.5, HAS_ADVICE ? T_ADV + 3.8 : T_CAP + 3.2);
 const TOTAL = INTRO + DATA.days.length*PER + OUTRO;
 window.TOTAL = TOTAL;
 
@@ -239,13 +258,14 @@ let curIdx=-1;
 function setDay(i){
   if(i===curIdx) return; curIdx=i; const d=DATA.days[i], c=CARDS[d.card];
   $("dayDot").textContent=d.short; $("dayDot").style.background=d.dayColor; $("dayName").textContent=d.day;
+  if(!c) throw new Error(`ไม่พบไพ่ "${d.card}" ในสำรับ ${DECK}`);
   $("cNum").textContent=c.num; $("cEn").textContent=c.en; $("cTh").textContent=c.th;
   $("cEn").style.fontSize = c.en.length>12 ? "28px" : "36px";
-  if(!c) throw new Error(`ไม่พบไพ่ "${d.card}" ในสำรับ ${DECK}`);
   $("cArt").innerHTML = (DECK==="tarot" && ART[d.card]) ? ART[d.card]() : emojiArt(c.emo);
   $("cPc").textContent = c.pc || "";
   $("cPc").style.color = /[♥♦]/.test(c.pc||"") ? "#c4283f" : "#1b1b1b";
-  ["work","money","love"].forEach((k,j)=>{$("r"+j).querySelector(".stars").innerHTML=[0,1,2,3,4].map(n=>`<span data-n="${n}" data-v="${d[k]}">★</span>`).join("")});
+  TOPICS.forEach((k,j)=>{$("r"+j).querySelector(".stars").innerHTML=[0,1,2,3,4].map(n=>`<span data-n="${n}" data-v="${d[k]||0}">★</span>`).join("")});
+  $("aWarn").textContent=d.warn||""; $("aTip").textContent=d.tip||"";
   $("lColor").textContent=d.luckyColor; $("lColor").style.background=d.luckyColorHex; $("lNum").textContent=d.luckyNum;
   $("caption").innerHTML=d.caption;
 }
@@ -274,23 +294,26 @@ function render(t){
   // card: enters 0.2-0.9 as back, flips 1.0-1.7
   const cIn=seg(lt,.2,.9), flip=seg(lt,1.0,1.7);
   const pulse = lt>1.7 && lt<PER-.5 ? 1+.015*Math.sin((lt-1.7)*3) : 1;
-  $("cardWrap").style.transform=`translate(${(1-cIn)*700 - out*900}px,0) rotate(${(1-cIn)*14 - out*10}deg) scale(${pulse})`;
+  $("cardWrap").style.transformOrigin="50% 0";
+  $("cardWrap").style.transform=`translate(${(1-cIn)*700 - out*900}px,0) rotate(${(1-cIn)*14 - out*10}deg) scale(${pulse*CARD_SCALE})`;
   $("cardWrap").style.opacity = cIn*(1-out);
   $("card").style.transform=`rotateY(${flip*180}deg)`;
   // stats rows 1.9..3.4
   const sIn=seg(lt,1.8,2.2);
   $("stats").style.opacity=sIn*(1-out); $("stats").style.transform=`translateY(${(1-sIn)*40}px)`;
-  [0,1,2].forEach(j=>{
-    const rs=1.9+j*.45;
+  TOPICS.forEach((_,j)=>{
+    const rs=1.9+j*ROW_GAP;
     $("r"+j).style.opacity=seg(lt,rs,rs+.25);
     $("r"+j).querySelectorAll("span[data-n]").forEach(sp=>{const n=+sp.dataset.n,v=+sp.dataset.v;
       const on = n<v && lt>rs+.12*n+.15; sp.classList.toggle("on",on);
       sp.style.transform = on ? `scale(${1+.5*(1-seg(lt,rs+.12*n+.15,rs+.12*n+.45))})` : "scale(1)"});
   });
-  $("lucky").style.opacity=seg(lt,3.4,3.8);
-  // caption 3.8..
-  const capIn=seg(lt,3.8,4.3);
+  $("lucky").style.opacity=seg(lt,T_LUCKY,T_LUCKY+.4);
+  const capIn=seg(lt,T_CAP,T_CAP+.5);
   $("caption").style.opacity=capIn*(1-out); $("caption").style.transform=`translateY(${(1-capIn)*30}px) scale(${.92+.08*capIn})`;
+  // ไพ่สรุป: ระวัง / คำแนะนำ
+  const aIn = HAS_ADVICE ? seg(lt,T_ADV,T_ADV+.5) : 0;
+  $("advice").style.opacity=aIn*(1-out); $("advice").style.transform=`translateY(${(1-aIn)*40}px)`;
 }
 window.render=render;
 
