@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ดวงรายวัน 7 วันเกิด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#140a2e; --bg2:#2a1258; --gold:#f3cf73; --gold2:#c99a3a;
+    --ink:#fff7e6; --muted:#c9bfe8; --card:#fbf1d6; --cardInk:#3a2a12;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;font-family:'Kanit',sans-serif}
+  #stage{width:1080px;height:1920px;position:relative;overflow:hidden;transform-origin:center center;
+    background:radial-gradient(ellipse at 50% 38%,#4b2a8f 0%,var(--bg2) 35%,var(--bg1) 75%,#07030f 100%);color:var(--ink)}
+  #stars{position:absolute;inset:0}
+  .wheel{position:absolute;left:50%;top:50%;width:1250px;height:1250px;margin:-625px 0 0 -625px;opacity:.16}
+  .abs{position:absolute;left:0;right:0;text-align:center}
+  /* header */
+  #title{top:110px}
+  #title .t1{font-size:84px;font-weight:800;letter-spacing:1px;color:var(--gold);text-shadow:0 4px 30px rgba(243,207,115,.35)}
+  #title .t2{font-size:58px;font-weight:600;margin-top:-6px}
+  #title .date{display:inline-block;margin-top:14px;font-family:'Sarabun';font-size:32px;padding:6px 26px;border:2px solid var(--gold2);border-radius:40px;color:var(--gold)}
+  /* day label */
+  #day{position:absolute;left:0;right:0;top:410px;display:flex;justify-content:center;align-items:center;gap:30px}
+  #dayDot{width:120px;height:120px;border-radius:50%;border:5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;color:#1b0f33}
+  #dayText{text-align:left}
+  #dayText .s{font-size:36px;color:var(--muted)}
+  #dayText .n{font-size:96px;font-weight:800;line-height:1}
+  /* card */
+  #cardWrap{position:absolute;left:50%;top:600px;width:440px;height:680px;margin-left:-220px;perspective:2200px}
+  #card{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+  .face{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(243,207,115,.25)}
+  .back{background:#22124a;border:10px solid var(--gold2);display:flex;align-items:center;justify-content:center}
+  .front{background:var(--card);border:10px solid var(--gold2);transform:rotateY(180deg);color:var(--cardInk);display:flex;flex-direction:column;align-items:center;padding-top:26px}
+  .front .num{font-family:'Sarabun';font-weight:600;font-size:40px;letter-spacing:4px}
+  .front svg{margin-top:18px}
+  .front .en{margin-top:16px;font-family:'Sarabun';font-weight:600;font-size:36px;letter-spacing:3px}
+  .front .th{font-size:32px;color:#a3263d;font-weight:600}
+  /* stats */
+  #stats{position:absolute;left:150px;right:150px;top:1340px;padding:26px 40px;border:2px solid rgba(243,207,115,.45);border-radius:26px;background:rgba(10,4,30,.45)}
+  .row{display:flex;justify-content:space-between;align-items:center;font-size:42px;height:66px}
+  .row .stars span{font-size:46px;color:#5b4a86;margin-left:6px}
+  .row .stars span.on{color:var(--gold);text-shadow:0 0 14px rgba(243,207,115,.7)}
+  #lucky{display:flex;justify-content:space-between;margin-top:12px;font-size:36px;color:var(--muted)}
+  #lucky b{color:var(--ink);font-weight:600}
+  #lucky .chip{display:inline-block;padding:0 18px;border-radius:12px;color:#1b0f33;font-weight:800;margin-left:8px}
+  #caption{top:1690px;font-size:56px;font-weight:600;padding:0 60px;line-height:1.25;text-shadow:0 4px 20px rgba(0,0,0,.8)}
+  #caption em{font-style:normal;color:#1b0f33;background:var(--gold);padding:0 14px;border-radius:10px}
+  /* intro / outro */
+  .full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #intro .big{font-size:150px;font-weight:800;color:var(--gold);line-height:1.05;text-shadow:0 6px 40px rgba(243,207,115,.4)}
+  #intro .mid{font-size:70px;font-weight:600;margin-top:20px}
+  #intro .dots{display:flex;gap:22px;margin-top:60px}
+  #intro .dots i{width:70px;height:70px;border-radius:50%;border:4px solid var(--gold);display:block}
+  #intro .hint{margin-top:70px;font-size:48px;color:var(--muted)}
+  #outro .big{font-size:96px;font-weight:800;color:var(--gold);line-height:1.15}
+  #outro .mid{font-size:56px;margin-top:30px}
+  #outro .note{font-family:'Sarabun';font-size:34px;color:var(--muted);margin-top:80px}
+  #progress{position:absolute;left:0;bottom:0;height:10px;background:var(--gold)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="stars" width="1080" height="1920"></canvas>
+  <svg class="wheel" viewBox="-100 -100 200 200" fill="none" stroke="#f3cf73" stroke-width=".5">
+    <circle r="98"/><circle r="80"/><circle r="45"/>
+    <g id="spokes"></g>
+  </svg>
+
+  <div id="intro" class="full">
+    <div class="big">ดวงรายวัน</div>
+    <div class="mid">ตามวันเกิด จันทร์–อาทิตย์</div>
+    <div class="dots" id="introDots"></div>
+    <div class="hint" id="introDate"></div>
+  </div>
+
+  <div id="main">
+    <div id="title" class="abs">
+      <div class="t1">ดวงรายวัน</div>
+      <div class="t2">ตามวันเกิด</div>
+      <div class="date" id="date"></div>
+    </div>
+    <div id="day"><div id="dayDot"></div><div id="dayText"><div class="s">คนเกิด</div><div class="n" id="dayName"></div></div></div>
+    <div id="cardWrap"><div id="card">
+      <div class="face back"><svg width="300" height="500" viewBox="0 0 300 500">
+        <rect x="10" y="10" width="280" height="480" rx="14" fill="none" stroke="#c99a3a" stroke-width="3"/>
+        <g id="backRays" stroke="#6a4bb0" stroke-width="3"></g>
+        <circle cx="150" cy="250" r="34" fill="#f3cf73"/><circle cx="150" cy="250" r="50" fill="none" stroke="#f3cf73" stroke-width="3"/>
+      </svg></div>
+      <div class="face front"><div class="num" id="cNum"></div><svg id="cArt" width="300" height="360" viewBox="0 0 300 360"></svg><div class="en" id="cEn"></div><div class="th" id="cTh"></div></div>
+    </div></div>
+    <div id="stats">
+      <div class="row" id="r0"><span>การงาน</span><span class="stars"></span></div>
+      <div class="row" id="r1"><span>การเงิน</span><span class="stars"></span></div>
+      <div class="row" id="r2"><span>ความรัก</span><span class="stars"></span></div>
+      <div id="lucky"><span>สีมงคล <span class="chip" id="lColor"></span></span><span>เลขนำโชค <b id="lNum"></b></span></div>
+    </div>
+    <div id="caption" class="abs"></div>
+  </div>
+
+  <div id="outro" class="full">
+    <div class="big">ตรงไหม?<br>คอมเมนต์วันเกิดคุณ</div>
+    <div class="mid">กดติดตาม ดูดวงใหม่ทุกเช้า</div>
+    <div class="note">ดูดวงเพื่อความบันเทิง โปรดใช้วิจารณญาณ</div>
+  </div>
+  <div id="progress"></div>
+</div>
+
+<script>
+/* ====== แก้ข้อมูลรายวันตรงนี้ (ให้ Claude สร้างชุดใหม่ทุกวันได้) ====== */
+const DATA = {
+  date: "ประจำวันพฤหัสบดีที่ 3 ธ.ค. 2569",
+  days: [
+    {day:"วันจันทร์",   short:"จ", dayColor:"#f5d547", card:"star",     work:4, money:3, love:4, luckyColor:"ขาว",    luckyColorHex:"#ffffff", luckyNum:"2, 8",
+     caption:"มีข่าวดีเรื่องงาน <em>รอฟังผล</em> ได้เลย"},
+    {day:"วันอังคาร",  short:"อ", dayColor:"#f49ac1", card:"chariot",  work:5, money:3, love:2, luckyColor:"แดง",    luckyColorHex:"#e0464e", luckyNum:"3, 9",
+     caption:"งานเดินหน้าเร็ว แต่ <em>ใจเย็น</em> กับคนรัก"},
+    {day:"วันพุธ",     short:"พ", dayColor:"#4fbf6a", card:"magician", work:4, money:4, love:3, luckyColor:"เหลือง", luckyColorHex:"#f5d547", luckyNum:"4, 5",
+     caption:"ไอเดียเด่น พูดอะไร <em>คนฟัง</em>"},
+    {day:"วันพฤหัสบดี",short:"พฤ",dayColor:"#f39a3d", card:"sun",      work:4, money:5, love:4, luckyColor:"เขียว",  luckyColorHex:"#4fbf6a", luckyNum:"1, 5",
+     caption:"วันของคุณ! <em>เงินเข้า</em> แบบไม่คาดคิด"},
+    {day:"วันศุกร์",    short:"ศ", dayColor:"#5bb6f0", card:"lovers",   work:3, money:3, love:5, luckyColor:"ชมพู",   luckyColorHex:"#f49ac1", luckyNum:"6, 7",
+     caption:"คนโสดมีเกณฑ์ <em>เจอคนถูกใจ</em>"},
+    {day:"วันเสาร์",    short:"ส", dayColor:"#9b6bd6", card:"wheel",    work:3, money:4, love:3, luckyColor:"ฟ้า",    luckyColorHex:"#5bb6f0", luckyNum:"0, 7",
+     caption:"เรื่องค้างคา <em>เริ่มคลี่คลาย</em>"},
+    {day:"วันอาทิตย์",  short:"อา",dayColor:"#e0464e", card:"moon",     work:3, money:2, love:4, luckyColor:"ส้ม",    luckyColorHex:"#f39a3d", luckyNum:"1, 6",
+     caption:"ระวังใช้เงินตามอารมณ์ <em>เก็บก่อน</em>"}
+  ]
+};
+/* ===================================================================== */
+
+const CARDS = {
+  sun:      {num:"XIX",  en:"THE SUN",      th:"ความสำเร็จ · โชคดี"},
+  moon:     {num:"XVIII",en:"THE MOON",     th:"ความไม่แน่นอน · ระวัง"},
+  star:     {num:"XVII", en:"THE STAR",     th:"ความหวัง · ข่าวดี"},
+  lovers:   {num:"VI",   en:"THE LOVERS",   th:"คู่รัก · ความรัก"},
+  wheel:    {num:"X",    en:"WHEEL OF FORTUNE", th:"จังหวะชีวิต · เปลี่ยนแปลง"},
+  chariot:  {num:"VII",  en:"THE CHARIOT",  th:"ชัยชนะ · เดินหน้า"},
+  magician: {num:"I",    en:"THE MAGICIAN", th:"ความสามารถ · โอกาส"},
+  empress:  {num:"III",  en:"THE EMPRESS",  th:"ความอุดมสมบูรณ์"},
+  tower:    {num:"XVI",  en:"THE TOWER",    th:"หักมุม · เปลี่ยนแปลง"},
+  world:    {num:"XXI",  en:"THE WORLD",    th:"ความสมบูรณ์ · สำเร็จ"},
+  strength: {num:"VIII", en:"STRENGTH",     th:"ความเข้มแข็ง · อดทน"},
+  hermit:   {num:"IX",   en:"THE HERMIT",   th:"ทบทวน · ปัญญา"}
+};
+const G="#e2a92c", R="#d9455f", P="#7a52c7", B="#3b6fb6", K="#3a2a12";
+function rays(cx,cy,r1,r2,n,col,w){let s="";for(let i=0;i<n;i++){const a=i/n*Math.PI*2;s+=`<line x1="${cx+Math.cos(a)*r1}" y1="${cy+Math.sin(a)*r1}" x2="${cx+Math.cos(a)*r2}" y2="${cy+Math.sin(a)*r2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`}return s}
+function starPath(cx,cy,R1,r1,n=5){let p="";for(let i=0;i<n*2;i++){const rr=i%2?r1:R1,a=-Math.PI/2+i*Math.PI/n;p+=(i?"L":"M")+(cx+Math.cos(a)*rr).toFixed(1)+" "+(cy+Math.sin(a)*rr).toFixed(1)}return p+"Z"}
+const heart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 30 C-40 0 -30 -35 0 -15 C30 -35 40 0 0 30Z" fill="${c}" stroke="${K}" stroke-width="${3/s}"/>`;
+const ART = {
+  sun: ()=>rays(150,170,70,120,16,G,8)+`<circle cx="150" cy="170" r="62" fill="${G}" stroke="${K}" stroke-width="4"/><circle cx="130" cy="160" r="6" fill="${K}"/><circle cx="170" cy="160" r="6" fill="${K}"/><path d="M128 188 Q150 205 172 188" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  moon: ()=>`<circle cx="150" cy="150" r="80" fill="#f2e3a8" stroke="${K}" stroke-width="4"/><circle cx="185" cy="130" r="70" fill="${'#fbf1d6'}"/><path d="M40 300 Q150 250 260 300" stroke="${B}" stroke-width="10" fill="none"/><path d="M60 330 Q150 290 240 330" stroke="${B}" stroke-width="6" fill="none" opacity=".6"/>`+[[70,60],[240,80],[230,220]].map(([x,y])=>`<path d="${starPath(x,y,12,5)}" fill="${G}"/>`).join(""),
+  star: ()=>`<path d="${starPath(150,150,110,45)}" fill="${G}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`+[[55,60],[250,70],[60,270],[245,280],[150,320]].map(([x,y])=>`<path d="${starPath(x,y,18,7)}" fill="${P}"/>`).join(""),
+  lovers: ()=>`<circle cx="150" cy="70" r="28" fill="${G}" stroke="${K}" stroke-width="4"/>`+heart(125,210,2.2,R)+heart(180,220,2.0,"#f08aa0"),
+  wheel: ()=>`<circle cx="150" cy="180" r="120" fill="none" stroke="${P}" stroke-width="10"/><circle cx="150" cy="180" r="30" fill="${G}" stroke="${K}" stroke-width="4"/>`+rays(150,180,30,118,8,P,7)+rays(150,180,120,138,8,G,10),
+  chariot: ()=>`<rect x="70" y="120" width="160" height="120" rx="10" fill="${B}" stroke="${K}" stroke-width="4"/><path d="M60 120 L150 60 L240 120Z" fill="${G}" stroke="${K}" stroke-width="4"/><circle cx="95" cy="270" r="38" fill="none" stroke="${K}" stroke-width="8"/><circle cx="205" cy="270" r="38" fill="none" stroke="${K}" stroke-width="8"/>`+rays(95,270,0,38,6,K,4)+rays(205,270,0,38,6,K,4)+`<path d="${starPath(150,180,26,11)}" fill="${G}"/>`,
+  magician: ()=>`<path d="M80 90 C80 50 140 50 150 90 C160 130 220 130 220 90 C220 50 160 50 150 90 C140 130 80 130 80 90Z" fill="none" stroke="${G}" stroke-width="10"/><rect x="138" y="140" width="24" height="190" rx="10" fill="${P}" stroke="${K}" stroke-width="4"/><circle cx="150" cy="140" r="22" fill="${G}" stroke="${K}" stroke-width="4"/>`+rays(150,140,30,55,8,G,5),
+  empress: ()=>`<path d="M60 220 L80 110 L120 170 L150 90 L180 170 L220 110 L240 220Z" fill="${G}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><rect x="60" y="220" width="180" height="40" rx="8" fill="${R}" stroke="${K}" stroke-width="4"/>`+[80,150,220].map(x=>`<circle cx="${x}" cy="${x==150?90:110}" r="12" fill="${R}"/>`).join(""),
+  tower: ()=>`<rect x="110" y="110" width="80" height="220" fill="#8b7fb3" stroke="${K}" stroke-width="4"/><path d="M100 110 L150 60 L200 110Z" fill="${R}" stroke="${K}" stroke-width="4"/><path d="M230 20 L180 90 L210 95 L160 170" stroke="${G}" stroke-width="10" fill="none" stroke-linejoin="round"/><rect x="138" y="200" width="24" height="40" fill="${G}"/>`,
+  world: ()=>`<ellipse cx="150" cy="180" rx="95" ry="140" fill="none" stroke="#4fbf6a" stroke-width="16"/><ellipse cx="150" cy="180" rx="95" ry="140" fill="none" stroke="${K}" stroke-width="3" stroke-dasharray="6 14"/><circle cx="150" cy="180" r="45" fill="${B}" stroke="${K}" stroke-width="4"/><path d="M110 180 H190 M150 140 V220" stroke="#fbf1d6" stroke-width="4"/>`,
+  strength: ()=>`<circle cx="150" cy="190" r="90" fill="${G}" stroke="${K}" stroke-width="5"/>`+rays(150,190,90,125,20,"#c9841f",10)+`<circle cx="125" cy="175" r="8" fill="${K}"/><circle cx="175" cy="175" r="8" fill="${K}"/><path d="M135 215 Q150 228 165 215" stroke="${K}" stroke-width="5" fill="none"/><path d="M90 50 C90 20 140 20 150 50 C160 80 210 80 210 50 C210 20 160 20 150 50 C140 80 90 80 90 50Z" fill="none" stroke="${P}" stroke-width="7"/>`,
+  hermit: ()=>`<path d="M150 60 L230 330 H70Z" fill="#8b7fb3" stroke="${K}" stroke-width="4"/><circle cx="150" cy="95" r="28" fill="#fbf1d6" stroke="${K}" stroke-width="4"/><rect x="205" y="170" width="40" height="55" rx="6" fill="${G}" stroke="${K}" stroke-width="4"/>`+rays(225,197,32,52,8,G,5)
+};
+
+/* ---------- timeline ---------- */
+const INTRO=2.5, PER=7.5, OUTRO=3;
+const TOTAL = INTRO + DATA.days.length*PER + OUTRO;
+window.TOTAL = TOTAL;
+
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=t=>1-Math.pow(1-clamp(t),3);
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+
+// static setup
+$("date").textContent=DATA.date; $("introDate").textContent=DATA.date;
+$("introDots").innerHTML=DATA.days.map(d=>`<i style="background:${d.dayColor}"></i>`).join("");
+document.getElementById("spokes").innerHTML=rays(0,0,45,98,12,"#f3cf73",.5);
+document.getElementById("backRays").innerHTML=rays(150,250,60,230,36,"#6a4bb0",3);
+(function(){const c=$("stars").getContext("2d");let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<260;i++){c.fillStyle=`rgba(255,255,255,${.25+rnd()*.7})`;c.beginPath();c.arc(rnd()*1080,rnd()*1920,rnd()*2.4+.4,0,7);c.fill()}})();
+
+let curIdx=-1;
+function setDay(i){
+  if(i===curIdx) return; curIdx=i; const d=DATA.days[i], c=CARDS[d.card];
+  $("dayDot").textContent=d.short; $("dayDot").style.background=d.dayColor; $("dayName").textContent=d.day;
+  $("cNum").textContent=c.num; $("cEn").textContent=c.en; $("cTh").textContent=c.th;
+  $("cEn").style.fontSize = c.en.length>12 ? "28px" : "36px";
+  $("cArt").innerHTML=ART[d.card]();
+  ["work","money","love"].forEach((k,j)=>{$("r"+j).querySelector(".stars").innerHTML=[0,1,2,3,4].map(n=>`<span data-n="${n}" data-v="${d[k]}">★</span>`).join("")});
+  $("lColor").textContent=d.luckyColor; $("lColor").style.background=d.luckyColorHex; $("lNum").textContent=d.luckyNum;
+  $("caption").innerHTML=d.caption;
+}
+
+function render(t){
+  t=clamp(t,0,TOTAL);
+  $("progress").style.width=(t/TOTAL*100)+"%";
+  document.querySelector(".wheel").style.transform=`rotate(${t*4}deg)`;
+  const intro=$("intro"), main=$("main"), outro=$("outro");
+  // intro
+  const io = t<INTRO ? 1-seg(t,INTRO-.4,INTRO) : 0;
+  intro.style.opacity=io; intro.style.transform=`scale(${.9+.1*seg(t,0,.6)})`;
+  // outro
+  const ot=t-(TOTAL-OUTRO); outro.style.opacity=ot>0?seg(ot,0,.5):0; outro.style.transform=`translateY(${(1-seg(ot,0,.5))*60}px)`;
+  // main
+  const mt=t-INTRO;
+  if(mt<0 || ot>0){ main.style.opacity= ot>0 ? 1-seg(ot,0,.3) : 0; if(mt<0) return; }
+  else main.style.opacity=1;
+  const i=Math.min(DATA.days.length-1,Math.floor(mt/PER)), lt=mt-i*PER;
+  setDay(i);
+  $("title").style.opacity=1;
+  // day label
+  const dIn=seg(lt,0,.5), out=seg(lt,PER-.45,PER);
+  $("day").style.opacity=dIn*(1-out); $("day").style.transform=`translateX(${(1-dIn)*120 - out*120}px)`;
+  $("dayDot").style.transform=`scale(${.6+.4*seg(lt,.1,.6)})`;
+  // card: enters 0.2-0.9 as back, flips 1.0-1.7
+  const cIn=seg(lt,.2,.9), flip=seg(lt,1.0,1.7);
+  const pulse = lt>1.7 && lt<PER-.5 ? 1+.015*Math.sin((lt-1.7)*3) : 1;
+  $("cardWrap").style.transform=`translate(${(1-cIn)*700 - out*900}px,0) rotate(${(1-cIn)*14 - out*10}deg) scale(${pulse})`;
+  $("cardWrap").style.opacity = cIn*(1-out);
+  $("card").style.transform=`rotateY(${flip*180}deg)`;
+  // stats rows 1.9..3.4
+  const sIn=seg(lt,1.8,2.2);
+  $("stats").style.opacity=sIn*(1-out); $("stats").style.transform=`translateY(${(1-sIn)*40}px)`;
+  [0,1,2].forEach(j=>{
+    const rs=1.9+j*.45;
+    $("r"+j).style.opacity=seg(lt,rs,rs+.25);
+    $("r"+j).querySelectorAll("span[data-n]").forEach(sp=>{const n=+sp.dataset.n,v=+sp.dataset.v;
+      const on = n<v && lt>rs+.12*n+.15; sp.classList.toggle("on",on);
+      sp.style.transform = on ? `scale(${1+.5*(1-seg(lt,rs+.12*n+.15,rs+.12*n+.45))})` : "scale(1)"});
+  });
+  $("lucky").style.opacity=seg(lt,3.4,3.8);
+  // caption 3.8..
+  const capIn=seg(lt,3.8,4.3);
+  $("caption").style.opacity=capIn*(1-out); $("caption").style.transform=`translateY(${(1-capIn)*30}px) scale(${.92+.08*capIn})`;
+}
+window.render=render;
+
+/* fit to window + live playback (for screen recording). Add ?capture to disable. */
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);$("stage").style.transform=`scale(${s})`}
+if(!location.search.includes("capture")){
+  addEventListener("resize",fit); fit();
+  let t0=null; const loop=ts=>{if(t0===null)t0=ts; render(((ts-t0)/1000)%(TOTAL+1)); requestAnimationFrame(loop)};
+  document.fonts.ready.then(()=>requestAnimationFrame(loop));
+} else { render(0); }
+</script>
+</body>
+</html>
