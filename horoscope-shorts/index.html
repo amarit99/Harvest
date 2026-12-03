@@ -267,6 +267,30 @@ const INTRO=2.5, OUTRO=3, PER =Math.max(7.5, HAS_ADVICE ? T_ADV + 3.8 : T_CAP + 
 const TOTAL = INTRO + RITUAL + DATA.days.length*PER + OUTRO;
 window.TOTAL = TOTAL;
 
+/* จังหวะเสียงประกอบ (render.js อ่านไปสร้างแทร็กเสียง) — {t: วินาที, s: ชื่อเสียง, v: ความดัง} */
+window.SFX_EVENTS = (()=>{
+  const ev=[], add=(t,s,v=1)=>ev.push({t:+t.toFixed(3),s,v});
+  add(.1,"chime",.8);
+  if(RITUAL){
+    const r=INTRO;
+    add(r+.1,"shimmer",.7);
+    [0,1,2].forEach(k=>add(r+3.9+k*.55,"tick",k===2?1:.8));
+    add(r+RITUAL-1.5,"whoosh",.6);
+    add(r+RITUAL-.7,"reveal",1);
+  }
+  DATA.days.forEach((d,i)=>{
+    const b=INTRO+RITUAL+i*PER;
+    add(b+.2,"whoosh",.8);                     // ไพ่บินเข้า
+    add(b+1.0,"flip",1);                        // พลิกไพ่
+    TOPICS.forEach((_,j)=>add(b+1.9+j*ROW_GAP+.15,"sparkle",.35)); // ดาวแต่ละแถว
+    add(b+T_CAP,"pop",.7);                      // แคปชัน
+    if(HAS_ADVICE) add(b+T_ADV,"bell",.5);      // ไพ่สรุป
+    if(i<DATA.days.length-1) add(b+PER-.45,"swoosh",.5); // ไพ่ออก
+  });
+  add(TOTAL-OUTRO,"chime",.9);
+  return ev;
+})();
+
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=t=>1-Math.pow(1-clamp(t),3);
