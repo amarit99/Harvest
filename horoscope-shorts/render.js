@@ -1,5 +1,5 @@
 // Render index.html to a 1080x1920 30fps MP4 (silent).
-// Usage: node render.js [output.mp4] [--preview]
+// Usage: node render.js [output.mp4] [--data data-file.js] [--preview]
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
@@ -10,6 +10,8 @@ const path = require('path');
   const FPS = 30;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const di = process.argv.indexOf('--data'); // node render.js out.mp4 --data examples/xxx.js
+  if (di > 0) await page.addInitScript({ path: path.resolve(process.argv[di + 1]) });
   await page.goto('file://' + path.resolve(__dirname, 'index.html') + '?capture');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
